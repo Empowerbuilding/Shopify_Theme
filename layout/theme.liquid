@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
 <head>
+{% comment %} 2026-12-03: storefront retired — browsing redirects to barnhaussteelbuilders.com/plans/ (cart, checkout, account, apps untouched) {% endcomment %}
+{% assign bh_pt = request.page_type %}
+{% unless bh_pt == 'cart' or bh_pt == 'policy' or bh_pt == 'gift_card' or bh_pt == 'challenge' or bh_pt contains 'customers' %}
+<script>(function(){var p=location.pathname;if(p.indexOf('/cart')===0||p.indexOf('/account')===0||p.indexOf('/checkout')===0||p.indexOf('/apps/')===0||p.indexOf('/a/')===0||p.indexOf('/tools/')===0||p.indexOf('/policies')===0)return;location.replace('https://barnhaussteelbuilders.com/plans/');})();</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://barnhaussteelbuilders.com/plans/"></noscript>
+{% endunless %}
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
